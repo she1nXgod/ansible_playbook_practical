@@ -1,0 +1,10 @@
+---
+- name: Remove Git from the Ubuntu server
+  hosts: web1
+  become: true
+
+  tasks:
+    - name: Ensure Git is absent
+      ansible.builtin.apt:
+        name: git
+        state: absent
